@@ -1,0 +1,23 @@
+# Track source code and Godot project configuration.
+*
+!*/
+!/.gitignore
+!/README.md
+!/project.godot
+!/version.json
+!/addons/**/plugin.cfg
+!.gdignore
+!*.gd
+!*.gd.uid
+!*.gdshader
+!*.gdshader.uid
+!*.gdshaderinc
+!*.gdshaderinc.uid
+!*.py
+!*.ps1
+
+# Local Godot caches and build output.
+/.godot/
+/.mono/
+/build/
+/builds/

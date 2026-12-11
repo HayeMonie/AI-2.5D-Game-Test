@@ -1,0 +1,106 @@
+extends RefCounted
+
+## ?? HUD ????????????????????????
+const ATLAS := preload("res://games/duckov/art/ui/hud/hud_atlas.png")
+const REGIONS := {
+	&"ammo_armor_shell": Rect2(201, 207, 40, 18),
+	&"ammo_explosive": Rect2(245, 207, 40, 18),
+	&"ammo_flesh": Rect2(289, 207, 40, 18),
+	&"ammo_fuel": Rect2(333, 207, 40, 18),
+	&"ammo_high_ap": Rect2(377, 207, 40, 18),
+	&"ammo_low_ap": Rect2(421, 207, 40, 18),
+	&"ammo_mid_ap": Rect2(465, 207, 40, 18),
+	&"ammo_normal": Rect2(509, 207, 40, 18),
+	&"ammo_poor_shell": Rect2(553, 207, 40, 18),
+	&"ammo_special_ap": Rect2(597, 207, 40, 18),
+	&"armor_bad": Rect2(961, 179, 21, 21),
+	&"armor_empty": Rect2(986, 179, 21, 21),
+	&"armor_normal": Rect2(2, 207, 21, 21),
+	&"bar_amber": Rect2(2, 232, 400, 8),
+	&"bar_red": Rect2(406, 232, 400, 8),
+	&"bar_track": Rect2(2, 244, 400, 8),
+	&"bar_white": Rect2(406, 244, 400, 8),
+	&"body_belly": Rect2(901, 2, 25, 29),
+	&"body_card": Rect2(2, 2, 131, 173),
+	&"body_chest": Rect2(930, 2, 25, 28),
+	&"body_head": Rect2(683, 2, 46, 45),
+	&"body_left_arm": Rect2(733, 2, 26, 44),
+	&"body_left_leg": Rect2(637, 2, 19, 55),
+	&"body_right_arm": Rect2(763, 2, 26, 44),
+	&"body_right_leg": Rect2(660, 2, 19, 55),
+	&"buff_bleed_fatal": Rect2(959, 2, 24, 24),
+	&"buff_bleed_heavy": Rect2(987, 2, 24, 24),
+	&"buff_bleed_light": Rect2(2, 179, 24, 24),
+	&"buff_cold": Rect2(30, 179, 24, 24),
+	&"buff_dehydrated": Rect2(58, 179, 24, 24),
+	&"buff_healing": Rect2(86, 179, 24, 24),
+	&"buff_heat": Rect2(114, 179, 24, 24),
+	&"buff_hunger": Rect2(142, 179, 24, 24),
+	&"buff_overweight": Rect2(170, 179, 24, 24),
+	&"buff_poison": Rect2(198, 179, 24, 24),
+	&"buff_revive": Rect2(226, 179, 24, 24),
+	&"buff_starving": Rect2(254, 179, 24, 24),
+	&"buff_thirst": Rect2(282, 179, 24, 24),
+	&"energy_bad": Rect2(310, 179, 21, 24),
+	&"energy_normal": Rect2(335, 179, 21, 24),
+	&"energy_track": Rect2(360, 179, 21, 24),
+	&"energy_warn": Rect2(385, 179, 21, 24),
+	&"health_bad": Rect2(410, 179, 24, 24),
+	&"health_normal": Rect2(438, 179, 24, 24),
+	&"health_warn": Rect2(466, 179, 24, 24),
+	&"helmet_bad": Rect2(27, 207, 21, 21),
+	&"helmet_empty": Rect2(52, 207, 21, 21),
+	&"helmet_normal": Rect2(77, 207, 21, 21),
+	&"hit_crit": Rect2(793, 2, 32, 32),
+	&"hit_kill": Rect2(829, 2, 32, 32),
+	&"hit_normal": Rect2(865, 2, 32, 32),
+	&"interact_key": Rect2(494, 179, 24, 24),
+	&"key": Rect2(522, 179, 24, 24),
+	&"map_arrow": Rect2(902, 179, 20, 23),
+	&"minimap": Rect2(137, 2, 172, 172),
+	&"mode_burst_off": Rect2(102, 207, 29, 20),
+	&"mode_burst_on": Rect2(926, 179, 31, 22),
+	&"mode_semi_off": Rect2(135, 207, 29, 20),
+	&"mode_semi_on": Rect2(168, 207, 29, 20),
+	&"mouse_left": Rect2(641, 207, 10, 14),
+	&"mouse_right": Rect2(655, 207, 10, 14),
+	&"pack_bad": Rect2(550, 179, 24, 24),
+	&"pack_normal": Rect2(578, 179, 24, 24),
+	&"pack_warn": Rect2(606, 179, 24, 24),
+	&"quick_slot": Rect2(575, 2, 58, 58),
+	&"reload_ring": Rect2(810, 244, 8, 8),
+	&"reticle_arc": Rect2(822, 244, 13, 6),
+	&"reticle_dot": Rect2(889, 244, 4, 4),
+	&"reticle_line": Rect2(669, 207, 4, 11),
+	&"reticle_ring": Rect2(677, 207, 10, 10),
+	&"rust_1": Rect2(839, 244, 6, 6),
+	&"rust_2": Rect2(849, 244, 6, 6),
+	&"rust_3": Rect2(859, 244, 6, 6),
+	&"rust_4": Rect2(869, 244, 6, 6),
+	&"rust_5": Rect2(879, 244, 6, 6),
+	&"water_bad": Rect2(634, 179, 21, 24),
+	&"water_normal": Rect2(659, 179, 21, 24),
+	&"water_track": Rect2(684, 179, 21, 24),
+	&"water_warn": Rect2(709, 179, 21, 24),
+	&"weapon_card": Rect2(313, 2, 258, 102),
+	&"weather_rain": Rect2(734, 179, 24, 24),
+	&"weather_rust": Rect2(762, 179, 24, 24),
+	&"weather_sun": Rect2(790, 179, 24, 24),
+	&"weight_bad": Rect2(818, 179, 24, 24),
+	&"weight_normal": Rect2(846, 179, 24, 24),
+	&"weight_warn": Rect2(874, 179, 24, 24),
+}
+
+static var _textures: Dictionary = {}
+
+
+static func texture(key: StringName) -> Texture2D:
+	if not REGIONS.has(key):
+		return null
+	if not _textures.has(key):
+		var t := AtlasTexture.new()
+		t.atlas = ATLAS
+		t.region = REGIONS[key]
+		t.filter_clip = true
+		_textures[key] = t
+	return _textures[key] as Texture2D

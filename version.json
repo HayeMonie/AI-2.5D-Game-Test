@@ -1,0 +1,7 @@
+{
+  "schema": "duckov.version/1",
+  "version": "0.1.0",
+  "channel": "dev",
+  "mod_api": 1,
+  "protocol": 1
+}
